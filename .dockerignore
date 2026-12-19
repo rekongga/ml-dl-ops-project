@@ -1,0 +1,8 @@
+**
+!requirements*.txt
+!src/
+!src/**/*.py
+!train.py
+!api.py
+**/secretkeys*.py
+**/secrets*.py
