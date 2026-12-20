@@ -60,6 +60,24 @@ docker compose up --build train
 Обученный Pipeline сохраняется в `/artifacts/model.pkl` в томе `model-data`.
 После успешного обучения контейнер завершается с кодом 0.
 
+## Запуск API
+
+Из корня проекта с заданными ключами S3 выполните:
+
+```powershell
+docker compose up --build
+```
+
+После завершения обучения сервис `api` загрузит модель. В другом терминале из той же папки отправьте запрос:
+
+```powershell
+curl.exe -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" --data-binary "@request.json"
+```
+
+Пример ответа для квартиры из [request.json](request.json): `{"predicted_price":286.44}`.
+Документация доступна по адресу http://127.0.0.1:8000/docs.
+Для остановки выполните `docker compose down`. Именованный том сохранится.
+
 ## Структура
 
 - `check_s3.py` проверяет доступ к S3 и структуру CSV.
