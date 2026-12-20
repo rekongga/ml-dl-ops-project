@@ -45,8 +45,27 @@ py -3.12 -m venv .venv
 
 Скрипт загружает CSV в память и выводит код HTTP, размеры таблицы, даты, число дублей и пропусков. При успешном чтении ожидается HTTP 200. Ноутбуки запускаются в ядре Python из .venv.
 
+## Обучение модели в Docker
+
+Для запуска необходим Docker с поддержкой Docker Compose.
+Перед запуском задайте переменные окружения `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY`.
+Остальные параметры подключения к S3 указаны в `compose.yaml` и могут быть изменены через
+`S3_ENDPOINT_URL`, `AWS_DEFAULT_REGION`, `S3_BUCKET` и `S3_KEY`.
+
+```bash
+docker compose up --build train
+```
+
+Сервис `train` загружает данные из S3, обрабатывает признаки, обучает модель и выводит MAE и RMSE.
+Обученный Pipeline сохраняется в `/artifacts/model.pkl` в томе `model-data`.
+После успешного обучения контейнер завершается с кодом 0.
+
 ## Структура
 
 - `check_s3.py` проверяет доступ к S3 и структуру CSV.
 - `requirements.txt` содержит версии основных зависимостей.
 - `.gitignore` и `.dockerignore` задают исключения для Git и контекста сборки Docker.
+- `train.py` - скрипт обучения модели.
+- `Dockerfile.train` - сборка образа для обучения.
+- `requirements-train.txt` - зависимости контейнера обучения.
+- `compose.yaml` - конфигурация Docker Compose.
