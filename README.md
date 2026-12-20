@@ -31,7 +31,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Для доступа нужны переменные окружения `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` с правом чтения объекта `s3://mlops26-course-bucket/prepared/listings.csv`. Ключи выдаёт преподаватель.
+Для доступа нужны переменные окружения `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` с правом чтения объекта `s3://mlops26-course-bucket/prepared/listings.csv`.
 
 - Адрес сервиса: `https://storage.yandexcloud.net`
 - Регион: `ru-central1`
